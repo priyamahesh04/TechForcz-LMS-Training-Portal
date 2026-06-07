@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechForcz — Turn Technology Into Competitive Edge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --bg2: #e8eef8;
+    --bg3: #ffffff;
+    --text: #0d1b3e;
+    --muted: #5a6a8a;
+    --accent: #1a56db;
+    --accent2: #2563eb;
+    --accent3: #7c3aed;
+    --border: rgba(26,86,219,0.12);
+    --card-bg: rgba(255,255,255,0.8);
+    --font-head: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(240,244,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,86,219,0.08);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 1.4rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 800; color: #060910;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    display: flex; gap: 0.75rem;
+  }
+  .btn-ghost {
+    padding: 0.5rem 1.2rem; border-radius: 8px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text); font-family: var(--font-body); font-size: 0.875rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    padding: 0.5rem 1.2rem; border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #060910; font-family: var(--font-body); font-size: 0.875rem;
+    font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(26,86,219,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,86,219,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: 30%; left: 50%; transform: translate(-50%,-50%);
+    width: 700px; height: 400px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(26,86,219,0.10) 0%, rgba(37,99,235,0.06) 50%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,200,0.08); border: 1px solid rgba(0,229,200,0.2);
+    padding: 0.4rem 1rem; border-radius: 99px;
+    font-size: 0.8rem; color: var(--accent); margin-bottom: 1.5rem;
+    animation: fadeSlideDown 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    animation: fadeSlideDown 0.7s 0.1s ease both;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--muted); font-size: 1.15rem; max-width: 580px;
+    margin: 1.5rem auto 2.5rem; font-weight: 300;
+    animation: fadeSlideDown 0.7s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeSlideDown 0.7s 0.3s ease both;
+  }
+  .btn-hero {
+    padding: 0.9rem 2rem; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #060910; font-family: var(--font-body); font-size: 1rem;
+    font-weight: 600; border: none; cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-hero:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-hero-outline {
+    padding: 0.9rem 2rem; border-radius: 10px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text); font-family: var(--font-body); font-size: 1rem;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .btn-hero-outline:hover { border-color: rgba(255,255,255,0.3); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center; margin-top: 4rem;
+    flex-wrap: wrap;
+    animation: fadeSlideDown 0.7s 0.4s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-wrapper {
+    overflow: hidden; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2); padding: 0.9rem 0;
+  }
+  .ticker-track {
+    display: flex; gap: 0;
+    animation: ticker 28s linear infinite;
+    width: max-content;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0 2.5rem; white-space: nowrap;
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .ticker-item span.t-accent {
+    color: var(--accent); font-weight: 600; font-size: 0.9rem;
+  }
+  .ticker-dot { color: var(--border); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1160px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.025em;
+    max-width: 600px;
+  }
+  .section-sub {
+    color: var(--muted); max-width: 540px; margin-top: 1rem;
+    font-size: 1rem; font-weight: 300;
+  }
+
+  /* ─── COURSES ─── */
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .course-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .course-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--c-accent, var(--accent));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .course-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+  .course-card:hover::before { transform: scaleX(1); }
+  .course-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .course-card h3 {
+    font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.4rem; letter-spacing: -0.01em;
+  }
+  .course-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .course-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem; border-radius: 4px;
+    background: rgba(0,229,200,0.1); color: var(--accent);
+  }
+
+  /* ─── WHY ─── */
+  .why-section { background: var(--bg2); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 3rem;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; border-radius: 12px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .why-item:hover { border-color: rgba(0,229,200,0.3); }
+  .why-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    background: rgba(0,229,200,0.1);
+  }
+  .why-item h4 {
+    font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .why-item p { font-size: 0.85rem; color: var(--muted); }
+
+  .why-visual {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem; position: relative;
+    overflow: hidden;
+  }
+  .why-visual-title {
+    font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .skill-bar-wrap { margin-bottom: 1rem; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; color: var(--muted); margin-bottom: 5px;
+  }
+  .skill-bar-label span:last-child { color: var(--text); }
+  .skill-bar-track {
+    height: 6px; background: rgba(255,255,255,0.06); border-radius: 99px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    animation: barGrow 1.4s cubic-bezier(.25,.46,.45,.94) both;
+  }
+  @keyframes barGrow { from { width: 0 !important; } }
+  .skill-bar-fill.purple {
+    background: linear-gradient(90deg, var(--accent3), var(--accent2));
+  }
+  .skill-bar-fill.coral {
+    background: linear-gradient(90deg, #ff6b6b, var(--accent3));
+  }
+
+  /* ─── BENEFITS ─── */
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .benefit-card {
+    padding: 2rem; border-radius: 16px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .benefit-num {
+    font-family: var(--font-head); font-size: 3.5rem; font-weight: 800;
+    line-height: 1; letter-spacing: -0.04em;
+    background: linear-gradient(135deg, rgba(10, 114, 100, 0.15), rgba(79,142,255,0.1));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 0.5rem;
+  }
+  .benefit-card h3 {
+    font-family: var(--font-head); font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .benefit-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── UNIQUE ─── */
+  .unique-section { background: var(--bg2); }
+  .unique-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px; margin-top: 3rem;
+    border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+  }
+  .unique-cell {
+    padding: 2rem 2.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    transition: background 0.25s;
+  }
+  .unique-cell:hover { background: rgba(0,229,200,0.03); }
+  .unique-cell-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .unique-cell h3 {
+    font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .unique-cell p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+  .unique-cell .pill {
+    margin-top: 1rem; display: inline-block;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+    padding: 0.25rem 0.75rem; border-radius: 99px;
+    border: 1px solid rgba(0,229,200,0.25); color: var(--accent);
+  }
+
+  /* ─── AUTH SECTION ─── */
+  .auth-section {
+    padding: 6rem 2rem;
+    background: var(--bg);
+  }
+  .auth-container {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start;
+  }
+  .auth-info h2 {
+    font-family: var(--font-head); font-size: 2.2rem; font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 1rem;
+  }
+  .auth-info p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+  .auth-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .auth-feat-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.875rem; color: var(--muted);
+  }
+  .feat-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(0,229,200,0.12); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+    color: var(--accent); font-size: 0.75rem;
+  }
+
+  .auth-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+  }
+  .auth-tabs {
+    display: flex; background: rgba(255,255,255,0.05); border-radius: 8px;
+    padding: 4px; gap: 4px; margin-bottom: 1.5rem;
+  }
+  .auth-tab {
+    flex: 1; padding: 0.55rem; border-radius: 6px;
+    font-family: var(--font-body); font-size: 0.875rem; font-weight: 500;
+    border: none; cursor: pointer; transition: all 0.2s;
+    background: transparent; color: var(--muted);
+  }
+  .auth-tab.active {
+    background: var(--bg); color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block; font-size: 0.8rem; color: var(--muted);
+    margin-bottom: 0.4rem; font-weight: 500;
+  }
+  .form-input {
+    width: 100%; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text);
+    font-family: var(--font-body); font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .btn-form {
+    width: 100%; padding: 0.85rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 8px; color: #060910;
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-form:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .form-divider {
+    text-align: center; font-size: 0.8rem; color: var(--muted);
+    margin: 1rem 0; position: relative;
+  }
+  .form-divider::before, .form-divider::after {
+    content: ''; position: absolute; top: 50%;
+    width: 40%; height: 1px; background: var(--border);
+  }
+  .form-divider::before { left: 0; }
+  .form-divider::after { right: 0; }
+
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+
+  /* ─── FIXED/ADDED SIGNUP FUNCTIONAL STYLES ─── */
+  .role-tabs {
+    display: flex; background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px; gap: 4px; margin-bottom: 1.5rem;
+  }
+  .role-tab {
+    flex: 1; padding: 0.5rem; border-radius: 6px;
+    font-family: var(--font-body); font-size: 0.8rem; font-weight: 500;
+    border: none; cursor: pointer; transition: all 0.2s;
+    background: transparent; color: var(--muted);
+  }
+  .role-tab.active {
+    background: rgba(0, 229, 200, 0.1); color: var(--accent);
+    border: 1px solid rgba(0, 229, 200, 0.2);
+  }
+  .learning-options-panel { display: none; text-align: center; }
+  .learning-options-panel.active { display: block; }
+  .learning-options-title {
+    font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+    margin-bottom: 0.5rem; color: var(--text);
+  }
+  .learning-options-sub { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .options-btn-group { display: flex; flex-direction: column; gap: 1rem; }
+  .btn-option {
+    display: flex; align-items: center; gap: 1rem; padding: 1.2rem;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px;
+    cursor: pointer; text-align: left; transition: all 0.2s; width: 100%;
+  }
+  .btn-option:hover {
+    border-color: var(--accent2); background: rgba(79, 142, 255, 0.05); transform: translateY(-2px);
+  }
+  .btn-option-icon {
+    font-size: 1.8rem; width: 44px; height: 44px; background: rgba(255,255,255,0.05);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .option-meta h4 { color: var(--text); font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+  .option-meta p { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+
+  /* ─── TRAINER PROFILE ─── */
+  .trainer-profile-container {
+    max-width: 100%;
+  }
+  .trainer-profile-header {
+    text-align: center; margin-bottom: 2rem;
+  }
+  .trainer-profile-header h2 {
+    font-family: var(--font-head); font-size: 1.6rem; font-weight: 800;
+    margin-bottom: 0.5rem; color: var(--text);
+  }
+  .trainer-profile-header p {
+    color: var(--muted); font-size: 0.9rem;
+  }
+
+  .photo-upload-section {
+    margin-bottom: 2rem; text-align: center;
+  }
+  .photo-upload-box {
+    position: relative; width: 140px; height: 140px; margin: 0 auto 1.5rem;
+    border: 2px dashed var(--border); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,200,0.03); cursor: pointer;
+    transition: all 0.3s; overflow: hidden;
+  }
+  .photo-upload-box:hover {
+    border-color: var(--accent); background: rgba(0,229,200,0.08);
+  }
+  .photo-upload-box.has-preview {
+    border: 3px solid rgba(0,229,200,0.25); background: transparent;
+  }
+  .photo-upload-box.has-preview:hover {
+    border-color: var(--accent);
+  }
+  .photo-preview-img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 14px;
+  }
+  .photo-upload-placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .photo-upload-icon { font-size: 2.5rem; }
+  .photo-upload-text { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+
+  .photo-options {
+    display: flex; gap: 0.75rem; justify-content: center; margin-bottom: 1rem;
+  }
+  .btn-photo-option {
+    flex: 1; padding: 0.6rem 1rem; border-radius: 8px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text); font-family: var(--font-body); font-size: 0.8rem;
+    cursor: pointer; transition: all 0.2s; font-weight: 500;
+  }
+  .btn-photo-option:hover {
+    border-color: var(--accent); background: rgba(0,229,200,0.05);
+  }
+  .btn-photo-option.active {
+    border-color: var(--accent); background: rgba(0,229,200,0.1); color: var(--accent);
+  }
+
+  #camera-stream {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: none;
+  }
+  #camera-canvas { display: none; }
+
+  .camera-controls {
+    display: none; gap: 0.75rem; justify-content: center; margin-top: 1rem;
+  }
+  .camera-controls.active { display: flex; }
+  .btn-camera {
+    padding: 0.5rem 1rem; border-radius: 6px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text); font-family: var(--font-body); font-size: 0.8rem;
+    cursor: pointer; transition: all 0.2s; font-weight: 500;
+  }
+  .btn-camera:hover { border-color: var(--accent2); background: rgba(79,142,255,0.05); }
+  .btn-camera.capture {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #060910; border: none; font-weight: 600;
+  }
+  .btn-camera.capture:hover { opacity: 0.9; }
+
+  .photo-upload-note {
+    font-size: 0.75rem; color: var(--muted); margin-top: 0.75rem;
+  }
+
+  .trainer-details-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .trainer-details-full { grid-column: 1 / -1; }
+
+  .textarea-input {
+    width: 100%; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: var(--font-body);
+    font-size: 0.9rem; resize: vertical; min-height: 80px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .textarea-input:focus { border-color: var(--accent); }
+  .textarea-input::placeholder { color: rgba(255,255,255,0.2); }
+
+  .badge-selector {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
+  }
+  .badge-option {
+    padding: 0.5rem 1rem; border-radius: 99px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text); font-size: 0.8rem; cursor: pointer;
+    transition: all 0.2s; font-weight: 500;
+  }
+  .badge-option:hover {
+    border-color: var(--accent2); background: rgba(79,142,255,0.05);
+  }
+  .badge-option.selected {
+    border-color: var(--accent2); background: rgba(79,142,255,0.15);
+    color: var(--accent2);
+  }
+
+  .training-panel {
+    margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,229,200,0.03);
+    border: 1px solid rgba(0,229,200,0.2); border-radius: 12px;
+  }
+  .training-panel h4 {
+    font-family: var(--font-head); font-weight: 700; margin-bottom: 1rem;
+    color: var(--text); font-size: 0.95rem;
+  }
+  .training-checkbox {
+    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;
+  }
+  .training-checkbox input[type="checkbox"] {
+    width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent);
+  }
+  .training-checkbox label { cursor: pointer; font-size: 0.9rem; color: var(--text); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--font-head); font-size: 1.5rem; font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 0.5rem;
+  }
+  .footer-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .footer-links {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    list-style: none; margin-bottom: 2rem;
+  }
+  .footer-links a {
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 0.78rem; color: rgba(136,146,164,0.5); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links, .nav-cta { display: none; }
+    .why-grid, .auth-container { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .unique-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .trainer-details-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  
+  <a href="#" class="nav-logo">
+    <img src="c:\Users\Admin\Downloads\favicon.jpg" alt="TechForcz Logo" style="width: 32px; height: 32px; border-radius: 6px;">
+    TechForcz
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#unique">What's Unique</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-ghost" onclick="scrollToAuth('signin')">Sign In</button>
+    <button class="btn-primary" onclick="scrollToAuth('signup')">Get Started Free</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    Now enrolling — AI/ML, Cybersec, Cloud & more
+  </div>
+  <h1>Turn Technology Into<br><span class="grad">Competitive Edge</span></h1>
+  <p class="hero-sub">
+    Master the skills driving tomorrow's economy. Industry-led programs in AI, Data Analytics, Cybersecurity, Networking & Cloud — engineered for outcomes.
+  </p>
+  <div class="hero-btns">
+    <button class="btn-hero" onclick="scrollToAuth('signup')">Start Learning Free →</button>
+    <button class="btn-hero-outline" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Explore Courses</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">12K+</div>
+      <div class="stat-label">Learners Enrolled</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Completion Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Core Domains</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">Avg Salary Growth</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrapper">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="t-accent">AI/ML Engineering</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">Deep Learning & Neural Networks</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">Data Analytics & BI</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">Cybersecurity & Ethical Hacking</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">Cloud Technologies</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">AWS · Azure · GCP Certified Paths</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">Networking & Infrastructure</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">Zero-Trust Security Architecture</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">MLOps & Model Deployment</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">AI/ML Engineering</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">Deep Learning & Neural Networks</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">Data Analytics & BI</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">Cybersecurity & Ethical Hacking</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">Cloud Technologies</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">AWS · Azure · GCP Certified Paths</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">Networking & Infrastructure</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item">Zero-Trust Security Architecture</div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+    <div class="ticker-item"><span class="t-accent">MLOps & Model Deployment</span></div>
+    <div class="ticker-item"><span class="ticker-dot">✦</span></div>
+  </div>
+</div>
+
+<section id="courses" style="padding: 6rem 2rem;">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Core Programs</div>
+      <h2 class="section-title">Five domains.<br>Endless possibilities.</h2>
+      <p class="section-sub">Structured learning paths designed to take you from foundations to job-ready expertise in record time.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal reveal-delay-1" style="--c-accent: #00e5c8;">
+        <div class="course-icon" style="background: rgba(0,229,200,0.12);">🤖</div>
+        <h3>Artificial Intelligence & Machine Learning</h3>
+        <p>From linear regression to transformer architectures — build models that matter in production.</p>
+        <span class="course-tag">72 modules</span>
+      </div>
+      <div class="course-card reveal reveal-delay-2" style="--c-accent: #4f8eff;">
+        <div class="course-icon" style="background: rgba(79,142,255,0.12);">📊</div>
+        <h3>Data Analytics & Business Intelligence</h3>
+        <p>Turn raw data into boardroom-ready insights. SQL, Python, Power BI, and advanced statistical methods.</p>
+        <span class="course-tag" style="background: rgba(79,142,255,0.1); color: var(--accent2);">58 modules</span>
+      </div>
+      <div class="course-card reveal reveal-delay-3" style="--c-accent: #a855f7;">
+        <div class="course-icon" style="background: rgba(168,85,247,0.12);">🛡️</div>
+        <h3>Cybersecurity & Ethical Hacking</h3>
+        <p>Defend. Detect. Respond. Master modern threat landscapes, pentesting, and SOC operations.</p>
+        <span class="course-tag" style="background: rgba(168,85,247,0.1); color: var(--accent3);">64 modules</span>
+      </div>
+      <div class="course-card reveal reveal-delay-1" style="--c-accent: #f97316;">
+        <div class="course-icon" style="background: rgba(249,115,22,0.12);">🌐</div>
+        <h3>Networking & Infrastructure</h3>
+        <p>Design scalable, resilient networks. CCNA-aligned curriculum with hands-on labs and simulations.</p>
+        <span class="course-tag" style="background: rgba(249,115,22,0.1); color: #f97316;">48 modules</span>
+      </div>
+      <div class="course-card reveal reveal-delay-2" style="--c-accent: #22d3ee;">
+        <div class="course-icon" style="background: rgba(34,211,238,0.12);">☁️</div>
+        <h3>Cloud Technologies</h3>
+        <p>AWS, Azure & GCP mastery. Architecture, DevOps, serverless, containers and certification prep.</p>
+        <span class="course-tag" style="background: rgba(34,211,238,0.1); color: #22d3ee;">82 modules</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Why TechForcz</div>
+      <h2 class="section-title">Built by practitioners.<br>For practitioners.</h2>
+      <p class="section-sub">Every course is crafted with industry veterans who know what employers actually need.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-list">
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-icon">🎯</div>
+          <div>
+            <h4>Outcome-First Curriculum</h4>
+            <p>Every module maps to a job skill. No filler, no fluff — just what you need to get hired and excel.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-icon">⚡</div>
+          <div>
+            <h4>Live Labs & Real Projects</h4>
+            <p>Hands-on environments updated monthly. Build a real portfolio employers can verify — not just quizzes.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <div class="why-icon">🧠</div>
+          <div>
+            <h4>AI-Powered Learning Paths</h4>
+            <p>Adaptive assessments that personalize your journey, fill knowledge gaps and accelerate progression.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-icon">🏆</div>
+          <div>
+            <h4>Industry-Recognized Credentials</h4>
+            <p>Certificates designed with hiring partners. Shareable on LinkedIn, verifiable by employers globally.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-icon">👥</div>
+          <div>
+            <h4>Mentor-Led Cohorts</h4>
+            <p>Learn alongside peers and get real-time feedback from mentors who are active in the industry.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual reveal reveal-delay-2">
+        <p class="why-visual-title">Learner Skill Progression</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>AI/ML Proficiency</span><span>Advanced</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Cloud Architecture</span><span>Advanced</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Data Engineering</span><span>Proficient</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" style="width: 75%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Cybersecurity</span><span>Proficient</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill coral" style="width: 70%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Networking</span><span>Skilled</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 65%"></div></div>
+        </div>
+        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+          <p style="font-size: 0.8rem; color: var(--muted);">Average learner outcome after 6-month program</p>
+          <div style="display: flex; gap: 1.5rem; margin-top: 0.75rem;">
+            <div>
+              <div style="font-family: 'Syne',sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--accent);">+68%</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Skill score increase</div>
+            </div>
+            <div>
+              <div style="font-family: 'Syne',sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--accent2);">2.4×</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Interview callback rate</div>
+            </div>
+            <div>
+              <div style="font-family: 'Syne',sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--accent3);">87%</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Job placement within 90d</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits" style="padding: 6rem 2rem;">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What You Gain</div>
+      <h2 class="section-title">The payoff is<br>career-defining.</h2>
+      <p class="section-sub">Beyond skills — you gain leverage in a competitive market.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-num">01</div>
+        <h3>Hire-Ready Portfolio</h3>
+        <p>Graduate with 8–12 real-world projects hosted on GitHub, reviewed by industry mentors and ready for interviews.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-num">02</div>
+        <h3>Certified Expertise</h3>
+        <p>Earn credentials aligned with AWS, Azure, CompTIA, and Google standards. Recognized by 500+ hiring partners.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-num">03</div>
+        <h3>Network Access</h3>
+        <p>Join a community of 12,000+ tech professionals. Slack channels, live AMAs with CTOs and hiring managers.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-num">04</div>
+        <h3>Career Support</h3>
+        <p>Resume reviews, mock interviews, LinkedIn optimization and direct referrals to partner companies actively hiring.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-num">05</div>
+        <h3>Lifetime Access</h3>
+        <p>Technology evolves fast. Your enrollment gets updated content forever — no re-enrollment, no extra cost.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-num">06</div>
+        <h3>Competitive Salary Edge</h3>
+        <p>Our alumni report average salary increases of 40–120% within 12 months of completing their program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="unique" class="unique-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What Makes Us Unique</div>
+      <h2 class="section-title">Not another<br>MOOC platform.</h2>
+      <p class="section-sub">TechForcz is precision-engineered to close the gap between learning and earning.</p>
+    </div>
+    <div class="unique-grid reveal">
+      <div class="unique-cell">
+        <div class="unique-cell-icon">🔬</div>
+        <h3>Real Lab Environments</h3>
+        <p>Browser-based sandboxes running actual cloud instances. No setup friction — spin up a Kubernetes cluster or a neural net training run in seconds.</p>
+        <span class="pill">Cloud-native labs</span>
+      </div>
+      <div class="unique-cell">
+        <div class="unique-cell-icon">🧭</div>
+        <h3>Adaptive Learning Engine</h3>
+        <p>Our AI assesses your current skill level, tracks weak spots, and dynamically adjusts the path so you always work in your growth zone.</p>
+        <span class="pill">Personalized pace</span>
+      </div>
+      <div class="unique-cell">
+        <div class="unique-cell-icon">🤝</div>
+        <h3>Industry Mentor Network</h3>
+        <p>Not pre-recorded videos from 2019. Live sessions with engineers at Google, Cisco, Palo Alto Networks, and fast-growing startups.</p>
+        <span class="pill">Live mentorship</span>
+      </div>
+      <div class="unique-cell">
+        <div class="unique-cell-icon">📈</div>
+        <h3>Competitive Intelligence</h3>
+        <p>Weekly market reports on what skills are hiring, trending salary bands, and which certifications are commanding premiums right now.</p>
+        <span class="pill">Market-driven</span>
+      </div>
+      <div class="unique-cell">
+        <div class="unique-cell-icon">🛠️</div>
+        <h3>Project-Based Assessment</h3>
+        <p>No multiple-choice exams. You're assessed on what you build. Each milestone is a deployable artifact that proves competence to employers.</p>
+        <span class="pill">Build to prove</span>
+      </div>
+      <div class="unique-cell">
+        <div class="unique-cell-icon">🌍</div>
+        <h3>Global Cohort Model</h3>
+        <p>Learn alongside peers from 40+ countries. Diverse teams, cross-border hackathons, and a network that spans the globe from day one.</p>
+        <span class="pill">40+ countries</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="auth" class="auth-section">
+  <div class="auth-container">
+    <div class="auth-info reveal">
+      <div class="section-label">Join TechForcz</div>
+      <h2>Start your transformation today.</h2>
+      <p>Join 12,000+ professionals who chose to invest in themselves. Free trial. No credit card required. Cancel anytime.</p>
+      <div class="auth-features">
+        <div class="auth-feat-item"><div class="feat-check">✓</div>Immediate access to 5 learning paths</div>
+        <div class="auth-feat-item"><div class="feat-check">✓</div>Hands-on lab environments included</div>
+        <div class="auth-feat-item"><div class="feat-check">✓</div>AI-powered personalized curriculum</div>
+        <div class="auth-feat-item"><div class="feat-check">✓</div>Community access & mentor office hours</div>
+        <div class="auth-feat-item"><div class="feat-check">✓</div>Certificate prep & career support</div>
+      </div>
+    </div>
+    <div class="auth-card reveal reveal-delay-2" id="auth-card">
+      <div class="auth-tabs" id="auth-tabs-container">
+        <button class="auth-tab active" onclick="switchTab('signup')">Sign Up</button>
+        <button class="auth-tab" onclick="switchTab('signin')">Sign In</button>
+      </div>
+
+      <div class="form-panel active" id="panel-signup">
+        <div class="role-tabs">
+          <button class="role-tab active" id="role-student" onclick="switchRole('student')">I am a Student</button>
+          <button class="role-tab" id="role-trainer" onclick="switchRole('trainer')">I am a Trainer</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="Arjun">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="arjun@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••">
+        </div>
+
+        <div class="form-group" id="group-trainer-expertise" style="display: none;">
+          <label class="form-label">Core Expertise / Domain</label>
+          <input class="form-input" type="text" placeholder="e.g., Senior AI Research Engineer, Cloud Architect">
+        </div>
+
+        <button class="btn-form" onclick="handleSignupSubmit()">Create Free Account →</button>
+        <p style="text-align:center; font-size:0.75rem; color:var(--muted); margin-top:0.75rem;">
+          By signing up you agree to our <a href="#" style="color:var(--accent)">Terms</a> & <a href="#" style="color:var(--accent)">Privacy Policy</a>
+        </p>
+      </div>
+
+      <div class="form-panel" id="panel-signin">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="arjun@email.com" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+      title="Please enter a valid email address with a domain (e.g., user@domain.com)"
+      required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••">
+        </div>
+        <div style="text-align:right; margin-bottom:0.5rem;">
+          <a href="#" style="font-size:0.8rem; color:var(--accent); text-decoration:none;">Forgot password?</a>
+        </div>
+        <button class="btn-form">Sign In →</button>
+        <div class="form-divider">or continue with</div>
+        <button class="btn-ghost" style="width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:0.75rem;">
+          <span>🔷</span> Continue with Google
+        </button>
+      </div>
+
+      <div class="learning-options-panel" id="panel-learning-options">
+        <p class="learning-options-title">Account Created Successfully 🎉</p>
+        <p class="learning-options-sub">Choose how you would like to proceed with your learning path:</p>
+        
+        <div class="options-btn-group">
+          <button class="btn-option" onclick="navigateToSelfLearning()">
+            <div class="btn-option-icon">🚀</div>
+            <div class="option-meta">
+              <h4>Self Learning</h4>
+              <p>Learn at your own pace with curated modules & interactive live sandboxes.</p>
+            </div>
+          </button>
+
+          <button class="btn-option" onclick="navigateToILT()">
+            <div class="btn-option-icon">👨‍🏫</div>
+            <div class="option-meta">
+              <h4>Instructor-Led Training</h4>
+              <p>Join real-time cohort sessions mentored directly by corporate tech experts.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- TRAINER PROFILE PANEL -->
+      <div class="form-panel" id="panel-trainer-profile">
+        
+        <div class="trainer-profile-container">
+          <div class="trainer-profile-header">
+            <h2>Complete Your Trainer Profile</h2>
+            <p>Tell us more about yourself and add a professional photo</p>
+          </div>
+
+          <!-- Photo Upload Section -->
+          <div class="photo-upload-section">
+            <p class="form-label" style="text-align: center; margin-bottom: 1rem;">Upload or Capture Photo</p>
+            <div class="photo-options">
+              <button type="button" class="btn-photo-option active" onclick="switchPhotoMode('upload')">📤 Upload</button>
+              <button type="button" class="btn-photo-option" onclick="switchPhotoMode('camera')">📷 Camera</button>
+            </div>
+            
+            <div class="photo-upload-box" id="photo-upload-box" onclick="document.getElementById('file-input').click()">
+              <div class="photo-upload-placeholder" id="upload-placeholder">
+                <div class="photo-upload-icon">📸</div>
+                <div class="photo-upload-text">Click or drag to upload</div>
+              </div>
+              <img id="photo-preview" class="photo-preview-img" style="display: none;">
+              <video id="camera-stream"></video>
+            </div>
+            <canvas id="camera-canvas"></canvas>
+
+            <div class="camera-controls" id="camera-controls">
+              <button type="button" class="btn-camera capture" onclick="capturePhoto()">📸 Capture Photo</button>
+              <button type="button" class="btn-camera" onclick="stopCamera()">❌ Cancel</button>
+            </div>
+            
+            <input type="file" id="file-input" style="display: none;" accept="image/*" onchange="handleFileUpload(event)">
+            <p class="photo-upload-note">Recommended: Clear, professional headshot • Max 5MB</p>
+          </div>
+
+          <!-- Trainer Details -->
+          <div class="trainer-details-grid">
+            <div class="form-group">
+              <label class="form-label">Professional Title</label>
+              <input class="form-input" type="text" placeholder="e.g., Senior Software Engineer, Cloud Architect">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Years of Experience</label>
+              <input class="form-input" type="number" placeholder="e.g., 8" min="0">
+            </div>
+          </div>
+
+          <div class="form-group trainer-details-full">
+            <label class="form-label">Areas of Expertise</label>
+            <div class="badge-selector">
+              <button type="button" class="badge-option" onclick="toggleBadge(this)">AI/ML Engineering</button>
+              <button type="button" class="badge-option" onclick="toggleBadge(this)">Data Analytics</button>
+              <button type="button" class="badge-option" onclick="toggleBadge(this)">Cybersecurity</button>
+              <button type="button" class="badge-option" onclick="toggleBadge(this)">Cloud Technologies</button>
+              <button type="button" class="badge-option" onclick="toggleBadge(this)">Networking</button>
+              <button type="button" class="badge-option" onclick="toggleBadge(this)">DevOps</button>
+            </div>
+          </div>
+
+          <div class="form-group trainer-details-full">
+            <label class="form-label">LinkedIn Profile (Optional)</label>
+            <input class="form-input" type="url" placeholder="https://linkedin.com/in/yourprofile">
+          </div>
+
+          <div class="form-group trainer-details-full">
+            <label class="form-label">Professional Bio</label>
+            <textarea class="textarea-input" placeholder="Tell us about your background, teaching experience, and what motivates you to mentor..."></textarea>
+          </div>
+
+          <div class="training-panel">
+            <h4>Teaching Interests</h4>
+            <div class="training-checkbox">
+              <input type="checkbox" id="teach-cohort">
+              <label for="teach-cohort">Mentor-led cohort instruction</label>
+            </div>
+            <div class="training-checkbox">
+              <input type="checkbox" id="teach-projects">
+              <label for="teach-projects">Project review & guidance</label>
+            </div>
+            <div class="training-checkbox">
+              <input type="checkbox" id="teach-live-sessions">
+              <label for="teach-live-sessions">Live Q&A & office hours</label>
+            </div>
+            <div class="training-checkbox">
+              <input type="checkbox" id="teach-content">
+              <label for="teach-content">Content creation & curriculum</label>
+            </div>
+          </div>
+
+          <button class="btn-form" style="margin-top: 1.5rem;" onclick="submitTrainerProfile()">Complete Profile & Continue →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">TechForcz</div>
+  <p class="footer-sub">Turning technology into competitive edge — one learner at a time.</p>
+  <ul class="footer-links">
+    <li><a href="#">Courses</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Careers</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Privacy Policy</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 TechForcz. All rights reserved.</p>
+</footer>
+
+<script>
+  let currentSignupRole = 'student';
+  let currentPhotoMode = 'upload';
+  let cameraStream = null;
+
+  function switchTab(tab) {
+    document.getElementById('panel-trainer-profile').classList.remove('active');
+    document.getElementById('panel-learning-options').classList.remove('active');
+    document.getElementById('auth-tabs-container').style.display = 'flex';
+
+    document.querySelectorAll('.auth-tab').forEach((t,i) => {
+      t.classList.toggle('active', (i === 0 && tab === 'signup') || (i === 1 && tab === 'signin'));
+    });
+    document.getElementById('panel-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('panel-signin').classList.toggle('active', tab === 'signin');
+  }
+
+  function switchRole(role) {
+    currentSignupRole = role;
+    document.getElementById('role-student').classList.toggle('active', role === 'student');
+    document.getElementById('role-trainer').classList.toggle('active', role === 'trainer');
+    
+    if (role === 'student') {
+      document.getElementById('group-trainer-expertise').style.display = 'none';
+    } else {
+      document.getElementById('group-trainer-expertise').style.display = 'block';
+    }
+  }
+
+  //function handleSignupSubmit() {
+    //if (currentSignupRole === 'student') {
+      //document.getElementById('panel-signup').classList.remove('active');
+     // document.getElementById('auth-tabs-container').style.display = 'none';
+      //document.getElementById('panel-learning-options').classList.add('active');
+    //} else {
+      // Show trainer profile panel
+      //document.getElementById('panel-signup').classList.remove('active');
+      //document.getElementById('auth-tabs-container').style.display = 'none';
+      //document.getElementById('panel-trainer-profile').classList.add('active');
+    //}
+  //}
+  function handleSignupSubmit() {
+  if (currentSignupRole === 'student') {
+    document.getElementById('panel-signup').classList.remove('active');
+    document.getElementById('auth-tabs-container').style.display = 'none';
+    document.getElementById('panel-learning-options').classList.add('active');
+  } else {
+    window.location.href = 'trainer-profile.html';
+  }
+}
+
+function navigateToSelfLearning() {
+  // Grab the student's name from the signup form
+  const firstName = document.querySelector('input[placeholder="Arjun"]').value.trim();
+  const lastName = document.querySelector('input[placeholder="Sharma"]').value.trim();
+  const email = document.querySelector('input[placeholder="arjun@email.com"]').value.trim();
+  const name = (firstName + ' ' + lastName).trim() || 'Student';
+
+  // Pass student info to dashboard via sessionStorage
+  sessionStorage.setItem('studentAutoLogin', JSON.stringify({
+    name: name,
+    email: email,
+    role: 'student'
+  }));
+
+  window.location.href = 'main.html';
+}
+function navigateToILT() {
+  const firstName = document.querySelector('input[placeholder="Arjun"]').value.trim();
+  const lastName = document.querySelector('input[placeholder="Sharma"]').value.trim();
+  const email = document.querySelector('input[placeholder="arjun@email.com"]').value.trim();
+  const name = (firstName + ' ' + lastName).trim() || 'Student';
+
+  sessionStorage.setItem('studentILTLogin', JSON.stringify({
+    name: name,
+    email: email,
+    role: 'student'
+  }));
+
+  window.location.href = 'ilt.html';
+}
+  // Photo Upload Functions
+  function switchPhotoMode(mode) {
+    currentPhotoMode = mode;
+    document.querySelectorAll('.btn-photo-option').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.includes(mode === 'upload' ? 'Upload' : 'Camera'));
+    });
+
+    const photoBox = document.getElementById('photo-upload-box');
+    const cameraStream = document.getElementById('camera-stream');
+    const placeholder = document.getElementById('upload-placeholder');
+    const cameraControls = document.getElementById('camera-controls');
+
+    if (mode === 'camera') {
+      stopCamera();
+      placeholder.style.display = 'none';
+      cameraStream.style.display = 'block';
+      photoBox.style.cursor = 'default';
+      cameraControls.classList.add('active');
+      startCamera();
+    } else {
+      stopCamera();
+      cameraStream.style.display = 'none';
+      cameraControls.classList.remove('active');
+      if (!document.getElementById('photo-preview').src) {
+        placeholder.style.display = 'flex';
+      }
+      photoBox.style.cursor = 'pointer';
+    }
+  }
+
+  function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('photo-preview');
+        const placeholder = document.getElementById('upload-placeholder');
+        const photoBox = document.getElementById('photo-upload-box');
+        
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        placeholder.style.display = 'none';
+        photoBox.classList.add('has-preview');
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  async function startCamera() {
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      const video = document.getElementById('camera-stream');
+      video.srcObject = cameraStream;
+      video.play();
+    } catch (err) {
+      alert('Unable to access camera. Please check permissions.');
+    }
+  }
+
+  function stopCamera() {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+    }
+  }
+
+  function capturePhoto() {
+    const video = document.getElementById('camera-stream');
+    const canvas = document.getElementById('camera-canvas');
+    const context = canvas.getContext('2d');
+    
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    context.drawImage(video, 0, 0);
+    
+    const preview = document.getElementById('photo-preview');
+    const placeholder = document.getElementById('upload-placeholder');
+    const photoBox = document.getElementById('photo-upload-box');
+    const cameraControls = document.getElementById('camera-controls');
+
+    preview.src = canvas.toDataURL('image/png');
+    preview.style.display = 'block';
+    document.getElementById('camera-stream').style.display = 'none';
+    placeholder.style.display = 'none';
+    photoBox.classList.add('has-preview');
+    cameraControls.classList.remove('active');
+    
+    stopCamera();
+  }
+
+  function toggleBadge(element) {
+    element.classList.toggle('selected');
+  }
+
+  function submitTrainerProfile() {
+    const photo = document.getElementById('photo-preview').src;
+    const title = document.querySelector('input[placeholder*="Senior"]').value;
+    const bio = document.querySelector('textarea').value;
+
+    if (!photo) {
+      alert('Please upload or capture a photo');
+      return;
+    }
+    if (!title) {
+      alert('Please enter your professional title');
+      return;
+    }
+    if (!bio) {
+      alert('Please write a professional bio');
+      return;
+    }
+
+    alert('✅ Trainer profile submitted! Your account is being reviewed. You will receive confirmation via email.');
+    // Here you would typically send the data to your backend
+  }
+
+  function scrollToAuth(tab) {
+    document.getElementById('auth').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => switchTab(tab), 400);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Drag and drop for photo upload
+  const photoBox = document.getElementById('photo-upload-box');
+  photoBox.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    if (currentPhotoMode === 'upload') {
+      photoBox.style.borderColor = 'var(--accent)';
+      photoBox.style.background = 'rgba(0,229,200,0.08)';
+    }
+  });
+  photoBox.addEventListener('dragleave', () => {
+    if (currentPhotoMode === 'upload') {
+      photoBox.style.borderColor = 'var(--border)';
+      photoBox.style.background = 'rgba(0,229,200,0.03)';
+    }
+  });
+  photoBox.addEventListener('drop', (e) => {
+    e.preventDefault();
+    if (currentPhotoMode === 'upload' && e.dataTransfer.files[0]) {
+      document.getElementById('file-input').files = e.dataTransfer.files;
+      handleFileUpload({ target: document.getElementById('file-input') });
+    }
+  });
+  function handleSignupSubmit() {
+  if (currentSignupRole === 'student') {
+    document.getElementById('panel-signup').classList.remove('active');
+    document.getElementById('auth-tabs-container').style.display = 'none';
+    document.getElementById('panel-learning-options').classList.add('active');
+  } else {
+    // Redirect the trainer to the new dedicated details page
+    window.location.href = 'trainer-profile.html';
+  }
+}
+</script>
+</body>
+</html>
